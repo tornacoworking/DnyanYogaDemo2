@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --color-brand: #f26a1b;
+  --color-brand-dark: #d9560c;
+  --color-brand-soft: #fff1e6;
+  --color-cream: #fff8f1;
+  --color-navy: #1a2547;
+  --color-ink: #1f2937;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+    /* room for the floating bottom action bar */
+    padding-bottom: 5.5rem;
+  }
+}
+
+@layer components {
+  .container-page {
+    @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8;
+  }
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-brand px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-dark focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand disabled:opacity-60;
+  }
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg border border-brand/60 bg-white px-4 py-2 text-sm font-semibold text-brand transition hover:bg-brand-soft;
+  }
+  .btn-dark {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg bg-navy px-5 py-2.5 text-sm font-semibold text-white transition hover:bg-navy/90;
+  }
+  .field {
+    @apply w-full rounded-lg border border-gray-200 bg-white px-3 py-2.5 text-sm text-ink outline-none transition placeholder:text-gray-400 focus:border-brand focus:ring-2 focus:ring-brand/20;
+  }
+  .section-title {
+    @apply text-center text-2xl font-bold text-navy sm:text-3xl;
+  }
+  .card {
+    @apply rounded-2xl border border-orange-100 bg-white shadow-sm;
+  }
+}

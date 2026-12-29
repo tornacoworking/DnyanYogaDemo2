@@ -1,0 +1,6 @@
+# Tooling output, not part of the app
+.github/modernize/
+.claude/
+*.local
+.env
+.env.*
