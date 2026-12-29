@@ -69,7 +69,7 @@ function Hero({ rating }) {
 
   return (
     <section className="relative overflow-hidden bg-gradient-to-b from-cream to-white">
-      <div className="container-page grid items-center gap-8 py-8 lg:grid-cols-[1.1fr_0.9fr_0.9fr] lg:py-12">
+      <div className="container-page grid items-center gap-8 py-8 md:grid-cols-2 lg:grid-cols-[1.1fr_0.9fr_0.9fr] lg:py-12">
         <div>
           <h1 className="text-4xl font-extrabold leading-tight text-navy sm:text-5xl">
             Your Trusted
@@ -104,12 +104,12 @@ function Hero({ rating }) {
         </div>
 
         {/* Hero artwork: images live in src/assets (bundled by Vite) */}
-        <div className="relative mx-auto -translate-x-[28px] hidden h-[calc(26rem+10px)] w-full max-w-sm items-end justify-center lg:flex">
+        <div className="relative mx-auto hidden h-[calc(26rem+10px)] w-full max-w-sm items-end justify-center md:flex lg:-translate-x-[28px]">
           <img src={lotusOutline} alt="" aria-hidden="true" className="pointer-events-none absolute bottom-[22px] left-1/2 z-0 w-[calc(125%+55px)] max-w-none -translate-x-1/2 select-none opacity-80" />
           <img src={heroGirl} alt="Smiling student holding a book" className="relative z-10 max-h-full object-contain" />
         </div>
 
-        <div className="card relative p-5 shadow-xl">
+        <div className="card relative p-5 shadow-xl md:col-span-2 lg:col-span-1">
           <h2 className="mb-4 text-lg font-bold leading-snug text-navy">
             Let's talk about
             <br />

@@ -52,6 +52,7 @@ public class DataSeeder implements CommandLineRunner {
         addCourseImages();
         syncRealStats();
         syncLeipzigCampus();
+        syncTornaCampus();
         removePuneFromTitles();
         if (trainers.count() == 0) { seedTrainers(); log.info("Seeded trainers"); }
         if (testimonials.count() == 0) { seedTestimonials(); log.info("Seeded testimonials"); }
@@ -249,8 +250,26 @@ public class DataSeeder implements CommandLineRunner {
 
     private static final String LEIPZIG_ADDRESS = "43a, Riesaer Strasse, Leipzig, Germany";
 
+    private static final String TORNA_NAME = "Torna Coworking, Baner, Pune";
+
     private void seedCampuses() {
         campuses.save(leipzigCampus());
+        campuses.save(tornaCampus());
+    }
+
+    private Campus tornaCampus() {
+        return new Campus(TORNA_NAME,
+                "Torna Coworking, Row House No-4, Sri Sai Aangan, Vishweshwar Bank Lane, Baner, Pune, Maharashtra 411045. Landmark: Un School Baner",
+                "https://www.google.com/maps/search/?api=1&query=Torna+Coworking+Sri+Sai+Aangan+Vishweshwar+Bank+Lane+Baner+Pune+411045",
+                null, 2);
+    }
+
+    /** Adds the Torna Coworking (Baner, Pune) address to existing databases. */
+    private void syncTornaCampus() {
+        if (campuses.findAll().stream().noneMatch(c -> TORNA_NAME.equals(c.getName()))) {
+            campuses.save(tornaCampus());
+            log.info("Added Torna Coworking campus");
+        }
     }
 
     private Campus leipzigCampus() {
